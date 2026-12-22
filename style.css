@@ -26,6 +26,12 @@
   --color-success: #1a9c6b;
   --color-header-bg: #12151c;
 
+  /* Solid button fills: dark enough for white text (WCAG AA) in both themes */
+  --color-btn-primary: #2954e5;
+  --color-btn-primary-hover: #1b3bb0;
+  --color-btn-demo: #0b7a76;
+  --color-btn-figma: #7c3aed;
+
   /* Gradients (used sparingly, for hero/contact "brand moments" and card top-accents — not as a hover fill) */
   --gradient-brand: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 40%, var(--color-accent)) 55%, var(--color-accent));
 
@@ -475,13 +481,15 @@ body.palette-open {
     transform: translateY(-12px);
     opacity: 0;
     pointer-events: none;
-    transition: transform var(--transition-base), opacity var(--transition-base);
+    visibility: hidden;
+    transition: transform var(--transition-base), opacity var(--transition-base), visibility var(--transition-base);
   }
 
   .nav-menu.is-open {
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
+    visibility: visible;
   }
 
   .nav-menu a {
@@ -653,7 +661,7 @@ body.palette-open {
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  background: var(--color-primary-hover);
+  background: var(--color-btn-primary-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-brand-md);
 }
@@ -671,7 +679,7 @@ body.palette-open {
 
 .btn-outline:hover,
 .btn-outline:focus-visible {
-  background: var(--color-primary);
+  background: var(--color-btn-primary);
   color: var(--color-inverse);
   transform: translateY(-2px);
 }
@@ -869,13 +877,13 @@ body.palette-open {
 }
 
 .btn-demo {
-  background: var(--color-accent);
+  background: var(--color-btn-demo);
   color: var(--color-inverse);
 }
 
 .btn-demo:hover,
 .btn-demo:focus-visible {
-  background: color-mix(in srgb, var(--color-accent) 82%, black);
+  background: color-mix(in srgb, var(--color-btn-demo) 82%, black);
   transform: translateY(-2px);
   box-shadow: var(--shadow-brand-sm);
 }
@@ -962,7 +970,7 @@ body.palette-open {
 
 .cert-btn {
   display: inline-block;
-  background: var(--color-primary);
+  background: var(--color-btn-primary);
   color: var(--color-inverse);
   padding: 0.6rem 1.2rem;
   border-radius: var(--radius-full);
@@ -974,7 +982,7 @@ body.palette-open {
 
 .cert-btn:hover,
 .cert-btn:focus-visible {
-  background: var(--color-primary-hover);
+  background: var(--color-btn-primary-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-brand-sm);
 }
@@ -1200,7 +1208,7 @@ body.palette-open {
    ========================================================================== */
 
 .btn-figma {
-  background: #a259ff;
+  background: var(--color-btn-figma);
   color: var(--color-inverse);
   text-decoration: none;
   padding: 0.6rem 1.2rem;
@@ -1212,7 +1220,7 @@ body.palette-open {
 
 .btn-figma:hover,
 .btn-figma:focus-visible {
-  background: color-mix(in srgb, #a259ff 82%, black);
+  background: color-mix(in srgb, var(--color-btn-figma) 82%, black);
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(162, 89, 255, 0.28);
 }
@@ -1829,5 +1837,55 @@ body.recruiter-mode .certificates-note {
     content: " (" attr(href) ")";
     font-size: 8pt;
     color: #555 !important;
+  }
+}
+
+/* ==========================================================================
+   Header fit on small screens
+   Kept at the end of the file so it wins over the base button sizes above.
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  /* The menu panel is position:fixed, so its wrapper needs no header space */
+  .nav {
+    position: absolute;
+  }
+
+  .header-controls {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 0 var(--space-3);
+  }
+
+  .site-header-inner,
+  .header-controls {
+    gap: var(--space-2);
+  }
+
+  .header-controls {
+    flex-shrink: 0;
+  }
+
+  .brand {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.9rem;
+  }
+
+  .header-icon-btn,
+  .menu-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .lang-toggle {
+    width: auto;
+    padding: 0 var(--space-2);
+    font-size: 0.78rem;
   }
 }
